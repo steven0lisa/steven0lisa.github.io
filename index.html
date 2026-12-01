@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Steven's Heroes III Workshop | 英雄无敌3工坊</title>
+<script>function applyDocLang(l){document.documentElement.lang=l==='zh'?'zh-CN':'en';document.title=l==='zh'?"Steven's Heroes III Workshop | 英雄无敌3工坊":"Steven's Heroes III Workshop";}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
@@ -111,7 +112,7 @@
 			<img class="preview" src="screenshots/vcmi-mainmenu-cn.png" alt="VCMI 中文主菜单">
 			<div class="card-body">
 				<h3 data-lang="zh">中文版 · 英雄无敌3</h3>
-				<h3 data-lang="en">Chinese Edition · 英雄无敌3</h3>
+				<h3 data-lang="en">Chinese Edition · Heroes III</h3>
 				<p data-lang="zh">内置完整 Heroes III 数据、158 张地图、音乐与社区 MOD（含死亡阴影主题）。安装即玩，无需任何配置。界面与文本全中文。</p>
 				<p data-lang="en">Ships with full Heroes III data, 158 maps, music and community MODs. Install and play — zero configuration, fully localized in Chinese.</p>
 				<div class="dl-row">
@@ -174,11 +175,13 @@
 
 <script>
 function setLang(l) {
+	applyDocLang(l);
 	document.body.classList.toggle('zh', l === 'zh');
 	document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
 	document.getElementById('btn-en').classList.toggle('active', l === 'en');
 	localStorage.setItem('pref-lang', l);
 }
+applyDocLang('en');
 const saved = localStorage.getItem('pref-lang');
 if (saved === 'zh') setLang('zh');
 </script>
