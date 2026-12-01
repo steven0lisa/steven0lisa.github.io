@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Steven's Heroes III Workshop | 英雄无敌3工坊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 	:root {
 		--gold: #d4af37;
@@ -19,6 +22,9 @@
 		background: var(--bg-dark);
 		color: var(--text);
 		line-height: 1.7;
+	}
+	.hero h1, .section-title, .card-body h3, a.dl {
+		font-family: "Cinzel", "Georgia", "Songti SC", serif;
 	}
 	.hero {
 		text-align: center;
@@ -81,10 +87,10 @@
 	span[data-lang].inline { display: inline !important; }
 </style>
 </head>
-<body class="zh">
+<body>
 <div class="lang-switch">
-	<button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
-	<button id="btn-en" onclick="setLang('en')">English</button>
+	<button id="btn-zh" onclick="setLang('zh')">中文</button>
+	<button id="btn-en" class="active" onclick="setLang('en')">English</button>
 </div>
 
 <div class="hero">
@@ -167,7 +173,7 @@ function setLang(l) {
 	localStorage.setItem('pref-lang', l);
 }
 const saved = localStorage.getItem('pref-lang');
-if (saved === 'en') setLang('en');
+if (saved === 'zh') setLang('zh');
 </script>
 </body>
 </html>
