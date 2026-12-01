@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steven's Heroes III Workshop | 英雄无敌3工坊</title>
+<style>
+	:root {
+		--gold: #d4af37;
+		--gold-light: #f0d78c;
+		--bg-dark: #0d0d12;
+		--card-bg: #16161e;
+		--text: #e8e4d8;
+		--muted: #9a948a;
+	}
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+	body {
+		font-family: "Georgia", "Songti SC", "SimSun", serif;
+		background: var(--bg-dark);
+		color: var(--text);
+		line-height: 1.7;
+	}
+	.hero {
+		text-align: center;
+		padding: 90px 20px 60px;
+		background: linear-gradient(180deg, #1a1208 0%, var(--bg-dark) 100%);
+		border-bottom: 2px solid var(--gold);
+	}
+	.hero h1 {
+		font-size: 2.6em;
+		color: var(--gold);
+		letter-spacing: 2px;
+		text-shadow: 0 2px 12px rgba(212,175,55,.35);
+	}
+	.hero .sub { color: var(--muted); margin-top: 12px; font-size: 1.05em; }
+	.lang-switch {
+		position: absolute; top: 24px; right: 28px;
+	}
+	.lang-switch button {
+		background: transparent; color: var(--gold);
+		border: 1px solid var(--gold); border-radius: 4px;
+		padding: 6px 14px; cursor: pointer; font-size: 0.95em;
+		font-family: inherit;
+	}
+	.lang-switch button.active { background: var(--gold); color: #1a1208; font-weight: bold; }
+	.container { max-width: 1100px; margin: 0 auto; padding: 50px 24px 80px; }
+	.section-title {
+		text-align: center; color: var(--gold-light);
+		font-size: 1.6em; margin: 40px 0 30px;
+		letter-spacing: 1px;
+	}
+	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 34px; }
+	.card {
+		background: var(--card-bg);
+		border: 1px solid #3a3320;
+		border-radius: 10px;
+		overflow: hidden;
+		transition: transform .25s, box-shadow .25s;
+	}
+	.card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(212,175,55,.18); }
+	.card img.preview { width: 100%; display: block; border-bottom: 1px solid #3a3320; }
+	.card-body { padding: 26px; }
+	.card-body h3 { color: var(--gold-light); font-size: 1.35em; margin-bottom: 12px; }
+	.card-body p { color: var(--muted); font-size: 0.98em; margin-bottom: 10px; }
+	.dl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+	a.dl {
+		display: inline-block; padding: 10px 20px;
+		background: linear-gradient(180deg, #2a2410, #1a1508);
+		color: var(--gold-light); text-decoration: none;
+		border: 1px solid var(--gold); border-radius: 6px;
+		font-size: 0.95em; transition: background .2s;
+	}
+	a.dl:hover { background: var(--gold); color: #1a1208; }
+	a.dl small { display: block; color: var(--muted); font-size: 0.78em; margin-top: 2px; }
+	a.dl:hover small { color: #4a3d10; }
+	footer { text-align: center; padding: 30px; color: #565040; font-size: 0.88em; border-top: 1px solid #262210; }
+	[data-lang] { display: none; }
+	body.zh [data-lang="zh"] { display: block; }
+	body.zh [data-lang="zh"].inline, body:not(.zh) [data-lang="en"].inline { display: inline; }
+	body:not(.zh) [data-lang="en"] { display: block; }
+	span[data-lang].inline { display: inline !important; }
+</style>
+</head>
+<body class="zh">
+<div class="lang-switch">
+	<button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+	<button id="btn-en" onclick="setLang('en')">English</button>
+</div>
+
+<div class="hero">
+	<h1>⚔ Heroes III Workshop</h1>
+	<div class="sub" data-lang="zh">英雄无敌3 同人作品集 —— 开箱即玩的 Android 版 &amp; 动态壁纸</div>
+	<div class="sub" data-lang="en">Heroes of Might and Magic III fan works — ready-to-play Android builds &amp; live wallpapers</div>
+</div>
+
+<div class="container">
+	<h2 class="section-title" data-lang="zh">🎮 VCMI · 英雄无敌3（开箱即玩）</h2>
+	<h2 class="section-title" data-lang="en">🎮 VCMI · Heroes III (Ready to Play)</h2>
+
+	<div class="cards">
+		<div class="card">
+			<img class="preview" src="screenshots/vcmi-mainmenu-cn.png" alt="VCMI 中文主菜单">
+			<div class="card-body">
+				<h3 data-lang="zh">中文版 · 英雄无敌3</h3>
+				<h3 data-lang="en">Chinese Edition · 英雄无敌3</h3>
+				<p data-lang="zh">内置完整 Heroes III 数据、158 张地图、音乐与社区 MOD（含死亡阴影主题）。安装即玩，无需任何配置。界面与文本全中文。</p>
+				<p data-lang="en">Ships with full Heroes III data, 158 maps, music and community MODs. Install and play — zero configuration, fully localized in Chinese.</p>
+				<div class="dl-row">
+					<a class="dl" href="https://github.com/steven0lisa/vcmi/releases/download/ready-to-play-android-v1/Heroes3-Android-arm64-CN-v1.8.0.11.apk">
+						⬇ Android APK (arm64)<small>v1.8.0.11 · 670 MB · 中文界面</small>
+					</a>
+					<a class="dl" href="https://github.com/steven0lisa/vcmi/releases/tag/ready-to-play-android-v1" target="_blank">
+						📄 Release<small data-lang="zh">版本说明</small><small data-lang="en">Release notes</small>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="card">
+			<img class="preview" src="screenshots/vcmi-mainmenu-en.png" alt="VCMI English main menu" onerror="this.style.display='none'">
+			<div class="card-body">
+				<h3 data-lang="zh">英文版 · Heroes III</h3>
+				<h3 data-lang="en">English Edition · Heroes III</h3>
+				<p data-lang="zh">同上内容，界面为英文。与中文版包名不同，可在同一台设备上共存。</p>
+				<p data-lang="en">Same content, English interface. Different package name from the Chinese edition — both can coexist on one device.</p>
+				<div class="dl-row">
+					<a class="dl" href="https://github.com/steven0lisa/vcmi/releases/download/ready-to-play-android-v1/Heroes3-Android-arm64-EN-v1.8.0.12.apk">
+						⬇ Android APK (arm64)<small>v1.8.0.12 · 670 MB · English UI</small>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<h2 class="section-title" data-lang="zh">🏰 英雄无敌3 · 动态壁纸</h2>
+	<h2 class="section-title" data-lang="en">🏰 Heroes III · Live Wallpaper</h2>
+
+	<div class="cards">
+		<div class="card">
+			<img class="preview" src="assets/wallpaper-preview.png" alt="Heroes III Wallpaper">
+			<div class="card-body">
+				<h3 data-lang="zh">动态壁纸应用</h3>
+				<h3 data-lang="en">Live Wallpaper App</h3>
+				<p data-lang="zh">把英雄无敌3的经典画面带到你的桌面与手机：动态地图渲染、经典场景循环。支持 macOS / Windows / Android。</p>
+				<p data-lang="en">Bring classic Heroes III scenes to your desktop and phone: live map rendering and classic scene loops. macOS / Windows / Android supported.</p>
+				<div class="dl-row">
+					<a class="dl" href="https://github.com/steven0lisa/game-wallpaper/releases/download/wallpaper-v1/Heroes3Wallpaper-mac.dmg">🍎 macOS<small>dmg · 1.6 MB</small></a>
+					<a class="dl" href="https://github.com/steven0lisa/game-wallpaper/releases/download/wallpaper-v1/Heroes3Wallpaper-Windows-x64-installer.zip">🪟 Windows<small>zip · 63 MB</small></a>
+					<a class="dl" href="https://github.com/steven0lisa/game-wallpaper/releases/download/wallpaper-v1/GameWallpaper.apk">🤖 Android<small>apk · 22 MB</small></a>
+					<a class="dl" href="https://github.com/steven0lisa/game-wallpaper" target="_blank">⭐ GitHub<small data-lang="zh">项目主页</small><small data-lang="en">Project</small></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<footer>
+	<span data-lang="zh">粉丝同人作品 · Heroes III © Ubisoft / New World Computing · VCMI 引擎为开源项目</span>
+	<span data-lang="en">Fan-made works · Heroes III © Ubisoft / New World Computing · VCMI engine is open source</span>
+</footer>
+
+<script>
+function setLang(l) {
+	document.body.classList.toggle('zh', l === 'zh');
+	document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
+	document.getElementById('btn-en').classList.toggle('active', l === 'en');
+	localStorage.setItem('pref-lang', l);
+}
+const saved = localStorage.getItem('pref-lang');
+if (saved === 'en') setLang('en');
+</script>
+</body>
+</html>
